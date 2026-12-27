@@ -223,7 +223,10 @@ public class NCXDocument {
       return null;
     }
     try {
-      return URLDecoder.decode(value, StandardCharsets.UTF_8);
+      return URLDecoder.decode(
+              value.replaceAll("\\+", "%2b"),
+              StandardCharsets.UTF_8
+      );
     } catch (IllegalArgumentException e) {
       log.log(System.Logger.Level.DEBUG, "Failed to decode NCX href: " + value);
       return value;
