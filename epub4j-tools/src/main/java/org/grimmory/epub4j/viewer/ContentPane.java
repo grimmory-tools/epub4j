@@ -331,10 +331,8 @@ public class ContentPane extends JPanel implements NavigationEventListener, Hype
   private String calculateTargetHref(URL clickUrl) {
     String resourceHref = clickUrl.toString();
     try {
-      resourceHref = URLDecoder.decode(
-              resourceHref.replaceAll("\\+", "%2b"),
-              Constants.CHARACTER_ENCODING
-      );
+      resourceHref =
+          URLDecoder.decode(resourceHref.replaceAll("\\+", "%2b"), Constants.CHARACTER_ENCODING);
     } catch (UnsupportedEncodingException e) {
       log.log(System.Logger.Level.ERROR, e.getMessage());
     }
