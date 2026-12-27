@@ -367,6 +367,6 @@ public final class PathUtils {
 
   /** URL-decode a string. */
   private static String urlDecode(String s) {
-    return URLDecoder.decode(s, StandardCharsets.UTF_8);
+    return URLDecoder.decode(s.replace("+", "%2b"), StandardCharsets.UTF_8);
   }
 }

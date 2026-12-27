@@ -347,7 +347,7 @@ public class EpubWriter {
     if (StringUtil.isBlank(href)) {
       return href;
     }
-    String decodedHref = URLDecoder.decode(href, StandardCharsets.UTF_8);
+    String decodedHref = URLDecoder.decode(href.replace("+", "%2b"), StandardCharsets.UTF_8);
     String[] segments = decodedHref.split("/", -1);
     StringBuilder encoded = new StringBuilder();
     for (int i = 0; i < segments.length; i++) {
