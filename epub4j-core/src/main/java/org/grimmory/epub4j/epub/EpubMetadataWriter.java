@@ -306,7 +306,7 @@ public class EpubMetadataWriter {
       if (itemId.equals(item.getAttribute("id"))) {
         String href = item.getAttribute("href");
         if (href != null && !href.isBlank()) {
-          return URLDecoder.decode(href.replaceAll("\\+", "%2b"), StandardCharsets.UTF_8);
+          return URLDecoder.decode(href.replace("+", "%2b"), StandardCharsets.UTF_8);
         }
       }
     }
